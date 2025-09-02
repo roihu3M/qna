@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+    {% if user.is_authenticated %}
+        <form method="post">
+            {% csrf_token %}
+            {{ form }}
+            <button type="submit">New question</button>
+        </form>
+    {% endif %}
+    {% for question in list %}
+    <p>
+        <a href="/questions/{{ question.pk }}"> {{ question.pk }}</a>.
+        {{ question.text }}<br>
+        Author: {{ question.author.username }}
+        Created at: {{ question.created_at }}
+    </p>
+    {% endfor %}
+    <br>
+    Page {{ list.number }} of {{ list.paginator.num_pages }}
+
+    {% if list.has_previous %}
+        <a href="?page={{ list.previous_page_number }}"> Previous page </a>
+    {% endif %}
+    {% if list.has_next %}
+        <a href="?page={{ list.next_page_number }}"> Next page </a>
+    {% endif %}
+{% endblock content %}

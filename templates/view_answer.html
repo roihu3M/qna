@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+    <a href="/questions/{{ question.pk }}"> {{ question.pk }}</a>.
+    {{ question.text }}<br>
+    Author: {{ question.author.username }}
+    Created at: {{ question.created_at }}<br>
+    <p>
+        <span>{{ answer.author.username }} {{ answer.created_at }}</span><br>
+        {{ answer.text }}<br>
+    </p>
+    {% if answer.author == user %}
+        <button hx-delete="{% url 'view_answer' answer_id=answer.pk %}">Delete</button>
+    {% endif %}
+{% endblock content %}

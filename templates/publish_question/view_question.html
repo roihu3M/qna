@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+    {{ question.text }}<br>
+        Author: {{ question.author.username }} 
+        Created at: {{ question.created_at }}
+        {% if question.author == user %}
+                <button hx-delete="{% url 'view_question' question_id=question.pk %}">Delete</button>
+        {% endif %}
+        {% if user.is_authenticated %}
+        <form method="post">
+            {% csrf_token %}
+            {{ form }}
+            <button type="submit">New answer</button>
+        </form>
+    {% endif %}
+    {% for answer in answers %}
+    <p>
+        <span>{{ answer.author.username }} {{ answer.created_at }}</span>
+        <a href="/answers/{{ answer.pk }}">Go to answer</a><br>
+        {{ answer.text }}<br>
+    </p>
+    {% endfor %}
+    <br>
+    Page {{ answers.number }} of {{ answers.paginator.num_pages }}
+
+    {% if answers.has_previous %}
+        <a href="?page={{ answers.previous_page_number }}"> Previous page </a>
+    {% endif %}
+    {% if answers.has_next %}
+        <a href="?page={{ answers.next_page_number }}"> Next page </a>
+    {% endif %}
+{% endblock content %}
+
